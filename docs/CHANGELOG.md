@@ -23,6 +23,63 @@ r pair intact.
 
 
 
+## [7.47.6] - 2026-12-01
+
+### Important Notes:
+ 
+
+
+### Bugfixes
+**[TRANSLATE-5988](https://jira.translate5.net/browse/TRANSLATE-5988): Editor general - Shortcuts in editor not working for repetitions** <br>
+Save-and-navigate shortcuts (e.g. CTRL+ENTER) and buttons now skip repetitions being updated by the save and open the next eligible segment in the chosen direction.
+
+**[TRANSLATE-5967](https://jira.translate5.net/browse/TRANSLATE-5967): VisualReview / VisualTranslation - VisualReview: segment mapping fails with "Invalid JSON" (HTTP 414) for visuals with many pages** <br>
+VisualReview now keeps segments in very long documents linked to their corresponding rows in the editor grid.
+
+**[TRANSLATE-5966](https://jira.translate5.net/browse/TRANSLATE-5966): PlunetConnector - Plugin PlunetConnector: Plunet V11 Translate5 does not show up in Plunets CAT-Tools list any more** <br>
+translate5 is available again in the CAT tool list for quotes, orders, and jobs in Plunet 11.
+
+**[TRANSLATE-5963](https://jira.translate5.net/browse/TRANSLATE-5963): Search & Replace (editor) - Search & Replace: JS error "reading 'start'" on replace after the hit count in the segment decreased** <br>
+You can now continue replacing matches one at a time in the same segment, even if you start with the last match.
+
+
+**[TRANSLATE-5956](https://jira.translate5.net/browse/TRANSLATE-5956): InstantTranslate - InstantTranslate: JS error "reading 'get'" after leaving a task** <br>
+Fixed an InstantTranslate error that could occur when closing or finishing a task on a slow connection.
+
+
+**[TRANSLATE-5955](https://jira.translate5.net/browse/TRANSLATE-5955): VisualReview / VisualTranslation - VisualReview: JS error "Editor.data.task.get is not a function" when segments are processed while the task is being opened** <br>
+VisualReview now opens correctly from a task link even if another user or browser tab updates segments while the task loads.
+
+
+**[TRANSLATE-5954](https://jira.translate5.net/browse/TRANSLATE-5954): SpellCheck (LanguageTool integration) - SpellCheck: JS error "reading 'set'" in spell check window after a task was left and opened again** <br>
+The spell check window now shows spelling errors and suggestions correctly when you reopen a task or switch to another one.
+
+
+**[TRANSLATE-5953](https://jira.translate5.net/browse/TRANSLATE-5953): Editor general - Editor: JS error "reading 'setHidden'" in help button when the task is left before the help content is loaded** <br>
+Fixed an editor error that could occur if you left or reopened a task while its help content was still loading.
+
+
+**[TRANSLATE-5952](https://jira.translate5.net/browse/TRANSLATE-5952): Search & Replace (editor) - Search & Replace: JS error "reading 'node'" when marking hits in Turkish text with capital İ** <br>
+Search & Replace now highlights matches correctly in text containing the Turkish dotted capital İ when Match case is off.
+
+
+**[TRANSLATE-5942](https://jira.translate5.net/browse/TRANSLATE-5942): SpellCheck (LanguageTool integration) - SpellCheck: JS error for Chinese/Japanese/Korean spell check and stale SpellChecker components after leaving the task** <br>
+Manual spell check now works for Chinese, Japanese, and Korean target text. The spell check window and menu close when you leave a task.
+
+
+**[TRANSLATE-5937](https://jira.translate5.net/browse/TRANSLATE-5937): Editor general - Segment grid: JS error on fast arrow key navigation over not yet loaded segments** <br>
+When you hold down an arrow key in the segment grid, navigation now pauses while more segments load and resumes when they’re ready.
+
+
+**[TRANSLATE-5921](https://jira.translate5.net/browse/TRANSLATE-5921): Editor general - Show processing steps in the task progress tooltip** <br>
+Hover over a task’s progress to see which import or processing steps are waiting, running, complete, or failed, along with elapsed time and progress where available.
+
+
+**[TRANSLATE-5809](https://jira.translate5.net/browse/TRANSLATE-5809): Editor general - CTRL+Enter shortcut causes jumping oscillation between segments** <br>
+Ctrl+Enter now moves consistently to the next eligible segment when you revisit and save a previously edited segment.
+
+
+
 ## [7.47.5] - 2026-11-26
 
 ### Important Notes:

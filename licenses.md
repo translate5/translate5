@@ -520,7 +520,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-### deeplcom/deepl-php (Version v1.20.0 | c092b9a)
+### deeplcom/deepl-php (Version v1.21.0 | 119bcdf)
 Official DeepL API Client Library
 Homepage: Not configured.
 Licenses Used: MIT
