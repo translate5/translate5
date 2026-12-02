@@ -23,6 +23,67 @@ r pair intact.
 
 
 
+## [7.48.0] - 2026-12-02
+
+### Important Notes:
+ 
+
+
+### Added
+**[TRANSLATE-5904](https://jira.translate5.net/browse/TRANSLATE-5904): translate5 AI - Claude (Anthropic) as additional AI language resource** <br>
+You can now use Anthropic’s Claude for pretranslation, machine translation in the editor, InstantTranslate, and translation quality estimation. Administrators can configure access system-wide or per client.
+
+**[TRANSLATE-5280](https://jira.translate5.net/browse/TRANSLATE-5280): translate5 AI - Automated post-editing** <br>
+MQM-based quality estimation can now automatically apply suggested corrections to editable translations in batches that fall below a quality threshold, reassess them for up to three correction passes, and keep the version with the strongest lowest segment score. Corrections appear as tracked changes when TrackChanges is enabled, and automatic post-editing also works for InstantTranslate file translations.
+
+
+### Changed
+**[TRANSLATE-5843](https://jira.translate5.net/browse/TRANSLATE-5843): TermTagger integration - TermTagger: recognise terms that contain protected content (number tags)** <br>
+translate5 now recognises and highlights terms that contain protected numbers, dates, or codes. Protected content that overlaps a matched term becomes plain text permanently.
+
+**[TRANSLATE-5815](https://jira.translate5.net/browse/TRANSLATE-5815): InstantTranslate - Introduce new InstantTranslate API endpoint** <br>
+InstantTranslate API v2 lets integrations list the clients and language resources they can access and choose which client and resource to use for each translation request.
+
+**[TRANSLATE-5527](https://jira.translate5.net/browse/TRANSLATE-5527): VisualReview / VisualTranslation - Visual: Improve visual exchange by enabling a vector-only conversion for a PDF-upload in a certain workflow-step** <br>
+Administrators can use {{vectorizeImportedOrExchangedPdf}} to enable vector conversion for PDF visuals uploaded or replaced at selected workflow steps.
+
+**[TRANSLATE-5526](https://jira.translate5.net/browse/TRANSLATE-5526): Configuration - Workflow-Step variants of configurations** <br>
+Administrators can give supported settings different values at different workflow steps, system-wide or per client.
+
+
+### Bugfixes
+**[TRANSLATE-6007](https://jira.translate5.net/browse/TRANSLATE-6007): Content Protection - Content protection produces ill-formed TMX when a rule matches entity-encoded markup around a number** <br>
+Fixed a content protection issue that could cause TMX imports and t5memory conversions to fail when protected numbers were surrounded by escaped tags.
+
+**[TRANSLATE-6003](https://jira.translate5.net/browse/TRANSLATE-6003): Editor general - Plugin texts in the user interface sometimes stay untranslated ("#UT#" prefix)** <br>
+Plugin labels, including those on the Analysis tab, now appear in the selected interface language when the page opens.
+
+**[TRANSLATE-5969](https://jira.translate5.net/browse/TRANSLATE-5969): VisualReview / VisualTranslation - VisualReview: annotation without xpath breaks loading the visual** <br>
+Visual Review now loads even when an annotation cannot be placed on the page. You can still find the affected annotation in the annotations panel.
+
+**[TRANSLATE-5965](https://jira.translate5.net/browse/TRANSLATE-5965): Client management - Client overview: JS error "reading 'save'" when pressing Enter in the client grid filter field** <br>
+Pressing Enter in a client list filter now works without triggering a save or showing an error.
+
+**[TRANSLATE-5964](https://jira.translate5.net/browse/TRANSLATE-5964): VisualReview / VisualTranslation - VisualReview: JS error "reading 'removeEventListener'" when hiding the split view after a pivot toggle** <br>
+In Visual Review, synchronized scrolling continues to work after you switch the pivot view, and you can close the split view without an error.
+
+**[TRANSLATE-5922](https://jira.translate5.net/browse/TRANSLATE-5922): t5memory - t5memory: TMX import with framing tag stripping also strips and merges the existing memory content** <br>
+When you import a TMX file into t5memory with “Strip framing tags” enabled, the option applies only to the uploaded file and preserves existing entries that differ by their framing tags.
+
+**[TRANSLATE-5866](https://jira.translate5.net/browse/TRANSLATE-5866): Editor general - Allow hex color code to be pasted in colour picker** <br>
+Paste a hex code into the colour picker to reuse an exact colour. The palette and sliders update automatically.
+
+**[TRANSLATE-5751](https://jira.translate5.net/browse/TRANSLATE-5751): Workflows - unwanted markup in text for email "Task finsished"** <br>
+Task completion emails for review now display changed text without stray formatting code.
+
+**[TRANSLATE-5551](https://jira.translate5.net/browse/TRANSLATE-5551): User Management, Workflows - InstantTranslate users selectable for job assignment** <br>
+7.48.0: Instances set up in an editor only scenario could not add new users due that feature. This is fixed now.
+7.47.0: Job assignment now lists only users who can access and edit tasks, so jobs cannot be assigned to users who cannot work on them.
+
+**[TRANSLATE-4785](https://jira.translate5.net/browse/TRANSLATE-4785): Auto-QA, Content Protection - Different error category for content protection errors / user decides, what protection tag to remove** <br>
+AutoQA now reports missing content protection tags separately. When you intentionally omit a tag, you can confirm the omission and choose the matching source tag if several are possible.
+
+
 ## [7.47.6] - 2026-12-01
 
 ### Important Notes:
