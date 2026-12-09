@@ -23,6 +23,61 @@ r pair intact.
 
 
 
+## [7.48.1] - 2026-12-09
+
+### Important Notes:
+ 
+
+
+### Changed
+**[TRANSLATE-5714](https://jira.translate5.net/browse/TRANSLATE-5714): localization - Update Localizations EN and DE** <br>
+Updated English and German wording across the translate5 interface and help pages.
+
+**[TRANSLATE-5444](https://jira.translate5.net/browse/TRANSLATE-5444): localization - translate5 Localization: Improve Help-Page Localizations** <br>
+Improved how translate5 handles translated help text and video guides.
+
+
+### Bugfixes
+**[TRANSLATE-6053](https://jira.translate5.net/browse/TRANSLATE-6053): Package Ex and Re-Import, TrackChanges - Package re-import: target deleted by a previous re-import is not restored when re-imported again** <br>
+With Track Changes enabled, re-importing a translator package now restores previously deleted translations as insertions. For segments updated by the re-import, earlier tracked edits are resolved and the previous version remains in the segment history.
+
+**[TRANSLATE-6009](https://jira.translate5.net/browse/TRANSLATE-6009): Content Protection - Content protection: t5memory requests fail when protected content contains a double quote** <br>
+t5memory now handles protected content with double quotation marks or ampersands when finding matches, saving translations and importing TMX files.
+
+**[TRANSLATE-6008](https://jira.translate5.net/browse/TRANSLATE-6008): Main back-end mechanisms (Worker, Logging, etc.), TermTagger integration - Segment processing workers on small tasks can be deleted by a sibling worker, terms stay untagged on import** <br>
+Fixed an import issue that could leave terms untagged in small tasks, particularly when importing several tasks at once.
+
+**[TRANSLATE-6004](https://jira.translate5.net/browse/TRANSLATE-6004): Editor general - OpenAI prompt management shows empty prompts in release builds** <br>
+OpenAI prompt management, RAG-based prompting and the training window now show the saved prompt details, including messages and language pairs.
+
+**[TRANSLATE-5991](https://jira.translate5.net/browse/TRANSLATE-5991): Editor general, TrackChanges - TrackChanges: paired tag in own insertion shifts the following automatically deleted paired tags** <br>
+Track Changes now marks subsequent tags as deleted at the correct positions when the same edit removes a matching tag from text you just inserted.
+
+**[TRANSLATE-5990](https://jira.translate5.net/browse/TRANSLATE-5990): Editor general - Editor: caret one position too far after deleting a selection with its paired tag in front** <br>
+The cursor now stays at the correct position when deleting a selection also removes a matching tag before it.
+
+**[TRANSLATE-5977](https://jira.translate5.net/browse/TRANSLATE-5977): Editor general, TrackChanges - TrackChanges: automatically deleted paired tag is placed one position too far** <br>
+Track Changes now marks matching tags as deleted at their original positions when a selection removes tags from multiple pairs.
+
+**[TRANSLATE-5976](https://jira.translate5.net/browse/TRANSLATE-5976): Editor general - Editor: Backspace / Delete on a selection next to a tag deletes only the tag** <br>
+Backspace and Delete now remove the selected content correctly when the selection starts at or next to a tag.
+
+**[TRANSLATE-5972](https://jira.translate5.net/browse/TRANSLATE-5972): Editor general - Editor: "records is not iterable" error when loading segments fails with an inconsistency quality filter active** <br>
+Fixed an additional editor error that occurred when segments failed to load with the Inconsistent source or Inconsistent target filter active.
+
+**[TRANSLATE-5971](https://jira.translate5.net/browse/TRANSLATE-5971): Search & Replace (editor) - Search & Replace: JS error when "find next" is clicked quickly in a non editable column** <br>
+Fixed an error in Search & Replace when clicking Find next rapidly while searching a read-only column or locked segments.
+
+**[TRANSLATE-5970](https://jira.translate5.net/browse/TRANSLATE-5970): Editor general - Editor: JS error "this.getSegmentGrid() is undefined" when the task is left while typing in a segment** <br>
+Fixed an error when leaving a task while editing a segment, including when job access is revoked. The next task opens without a warning to save the previous segment.
+
+**[TRANSLATE-5950](https://jira.translate5.net/browse/TRANSLATE-5950): Import/Export, User Management - Give editor the possibility to download translator package** <br>
+The new Offline User role lets editors download and re-import translator packages for open jobs in the current workflow step. Job coordinators now also need this role for package access, and editors who lack package permissions can no longer re-import packages through the API.
+
+**[TRANSLATE-5749](https://jira.translate5.net/browse/TRANSLATE-5749): Editor general - Wrong Character length count for ContentProtection elements** <br>
+Character limits now count quotation marks, ampersands and angle brackets in protected content correctly. Re-import affected tasks to correct their counts.
+
+
 ## [7.48.0] - 2026-12-02
 
 ### Important Notes:
