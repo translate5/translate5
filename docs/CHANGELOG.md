@@ -23,6 +23,21 @@ r pair intact.
 
 
 
+## [7.48.2] - 2026-12-10
+
+### Important Notes:
+ 
+
+
+### Bugfixes
+**[TRANSLATE-6061](https://jira.translate5.net/browse/TRANSLATE-6061): TermTagger integration - Stanza term tagging: task import fails when a segment contains an unclosed "<"** <br>
+Task imports now continue when Stanza cannot tag a segment containing a < in plain text, such as a product code. The task log lists any segments skipped during term tagging.
+
+
+**[TRANSLATE-6048](https://jira.translate5.net/browse/TRANSLATE-6048): Auto-QA, SpellCheck (LanguageTool integration) - Spell check errors not underlined in the segment grid after rows were rendered while a segment was open** <br>
+Spelling underlines now stay visible in the segment grid when you scroll or change the quality filter while editing a segment, and reappear on that segment when you close it.
+
+
 ## [7.48.1] - 2026-12-09
 
 ### Important Notes:
