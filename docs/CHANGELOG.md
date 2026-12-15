@@ -23,6 +23,51 @@ r pair intact.
 
 
 
+## [7.48.3] - 2026-12-15
+
+### Important Notes:
+#### [TRANSLATE-5992](https://jira.translate5.net/browse/TRANSLATE-5992)
+This update requires the latest (version-2.5) docker image of translate5/frontendmessagebus
+ 
+
+
+### Changed
+**[TRANSLATE-5992](https://jira.translate5.net/browse/TRANSLATE-5992): Editor general - Repetition editor: end pending repetitions by a batch ID instead of the message order** <br>
+Next-segment shortcuts now skip repetitions that are still being updated, even when several saves overlap. This requires message bus version 2.5.
+
+
+### Bugfixes
+**[TRANSLATE-6070](https://jira.translate5.net/browse/TRANSLATE-6070): TermPortal - TermPortal: language shown as id when opening a sub-language term from the editor with sub-languages disabled** <br>
+When sub-languages are disabled, opening a term such as German (Germany) from the editor now displays the term in TermPortal with its main language selected.
+
+**[TRANSLATE-6065](https://jira.translate5.net/browse/TRANSLATE-6065): Editor general - Length restriction: leading whitespace after a track changes deletion is not counted in the segment editor** <br>
+The segment editor now counts leading spaces left by tracked deletions and refreshes the displayed length as soon as another segment in the same translation unit finishes saving.
+
+**[TRANSLATE-6025](https://jira.translate5.net/browse/TRANSLATE-6025): TermPortal - TermPortal: JS error after deleting a term when the entry has a language not in the language list** <br>
+After you delete a term, TermPortal now refreshes the language selector even if another term in the entry uses a language outside your available list.
+
+**[TRANSLATE-6018](https://jira.translate5.net/browse/TRANSLATE-6018): Configuration - Import wizard: JS error on closing after collapsing a config group while editing** <br>
+The import wizard can now close or start the import after you collapse a settings group while editing one of its values.
+
+**[TRANSLATE-6015](https://jira.translate5.net/browse/TRANSLATE-6015): usability task overview - Task overview: removing a filter chip fails with setActive is not a function** <br>
+You can now remove an active filter from the task overview after opening the menu of a column that has no filter.
+
+**[TRANSLATE-6006](https://jira.translate5.net/browse/TRANSLATE-6006): TermPortal - TermPortal Light UI: browser page translation shows wrong terms and breaks the UI** <br>
+TermPortal Light UI disables browser page translation so terms appear as stored and controls such as expanding a term keep working.
+
+**[TRANSLATE-5993](https://jira.translate5.net/browse/TRANSLATE-5993): Editor general - Next/previous segment: wrong index when the segment grid is filtered by workflow step** <br>
+The next and previous workflow shortcuts now open the correct segment when the grid is filtered by workflow step.
+
+**[TRANSLATE-5983](https://jira.translate5.net/browse/TRANSLATE-5983): API, Hotfolder Import, Workflows - Automatic job deadline can be one day earlier than the task deadline** <br>
+Automatic job deadlines now use the full time available for the task, including partial days, and match the task deadline when the job deadline setting is 100%.
+
+**[TRANSLATE-5947](https://jira.translate5.net/browse/TRANSLATE-5947): TermPortal - TermPortal: "Cannot read properties of null (reading 'getDataIndex')" on double-click outside grid cells** <br>
+Double-clicking below the last row or on the scrollbar of an editable TermPortal grid no longer causes an error.
+
+**[TRANSLATE-5806](https://jira.translate5.net/browse/TRANSLATE-5806): Hotfolder Import, VisualReview / VisualTranslation - Visual for vtt/mp4 backend import doesnt work** <br>
+7.48.3: Fixed Hotfolder imports of projects with an MP4 video and WebVTT subtitles.
+
+
 ## [7.48.2] - 2026-12-10
 
 ### Important Notes:
