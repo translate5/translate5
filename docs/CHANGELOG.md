@@ -23,6 +23,23 @@ r pair intact.
 
 
 
+## [7.48.4] - 2026-12-16
+
+### Important Notes:
+ 
+
+
+### Bugfixes
+**[TRANSLATE-6011](https://jira.translate5.net/browse/TRANSLATE-6011): Comments - Comment navigation tooltip error after leaving the task** <br>
+Fixed an error that could occur when leaving a task just before a comment tooltip appeared.
+
+**[TRANSLATE-6001](https://jira.translate5.net/browse/TRANSLATE-6001): SpellCheck (LanguageTool integration) - SpellCheck / editor: manual spell check pollutes undo history, async modifier run id race, nested spell check highlights** <br>
+Running a manual spell check with Shift+F7 now preserves your undo and redo history and shows the results even if you move the cursor without editing. Repeating the check refreshes spelling highlights while keeping term highlights intact. Spelling errors are highlighted on the correct words around line breaks, emojis, leading spaces, tags, and tracked deletions. Applying a suggestion replaces the highlighted word even after you type before it. The spell check button now shows the correct shortcut, Shift+F7.
+
+**[TRANSLATE-5994](https://jira.translate5.net/browse/TRANSLATE-5994): Editor general - Repetition editor: saving state shared by all segment savings** <br>
+If a segment fails to save, its repetitions show their previous text and are editable again. When several segments are saved at the same time, each segment’s repetitions are processed only after that segment saves successfully.
+
+
 ## [7.48.3] - 2026-12-15
 
 ### Important Notes:
