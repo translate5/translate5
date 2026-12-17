@@ -23,6 +23,32 @@ r pair intact.
 
 
 
+## [7.48.5] - 2026-12-17
+
+### Important Notes:
+ 
+
+
+### Bugfixes
+**[TRANSLATE-6026](https://jira.translate5.net/browse/TRANSLATE-6026): Search & Replace (editor) - Search & Replace: JS error when opening a segment after the search window was closed** <br>
+Fixed an issue that could prevent a segment from opening for editing after you closed Search & Replace.
+
+**[TRANSLATE-6024](https://jira.translate5.net/browse/TRANSLATE-6024): Workflows - Editor crashes on initial workflow step filter for a step outside the step chain** <br>
+Tasks assigned to a step outside the workflow sequence now open correctly and start with the segment list filtered to that step when initial filtering is enabled.
+
+**[TRANSLATE-6023](https://jira.translate5.net/browse/TRANSLATE-6023): VisualReview / VisualTranslation - VisualReview: zoom and show/hide visual shortcuts cause an error in tasks without visual** <br>
+VisualReview’s zoom and show/hide shortcuts no longer cause errors in tasks without a visual preview, and the menu and toolbar now stay in sync when you show or hide the preview.
+
+**[TRANSLATE-6022](https://jira.translate5.net/browse/TRANSLATE-6022): SpellCheck (LanguageTool integration) - SpellCheck: "Ignore error" in the context menu fails with "Not found" for errors of a not yet saved segment** <br>
+SpellCheck’s “Ignore error” and “Ignore all errors of this kind” options become available after you save the segment containing the newly flagged error.
+
+**[TRANSLATE-6021](https://jira.translate5.net/browse/TRANSLATE-6021): Editor general - Editor: CKEditor error "reading _source" in scrollToTheSelection after deleting a selection** <br>
+Fixed an editor error that could occur when a browser extension sent keystrokes to a task you had already closed.
+
+**[TRANSLATE-6017](https://jira.translate5.net/browse/TRANSLATE-6017): LanguageResources - Opening and leaving a task quickly fails in the language resources panel** <br>
+You can now leave or switch tasks while language resources are loading without triggering an error or seeing the previous task’s language resources panel.
+
+
 ## [7.48.4] - 2026-12-16
 
 ### Important Notes:
